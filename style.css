@@ -1,0 +1,70 @@
+        /* Set base font */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa; /* Soft grey background */
+        }
+        
+        /* Hide scrollbar for clean look */
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+
+        /* Styles for the resume preview to make it look like a document */
+        #resume-preview {
+            background-color: #ffffff;
+            /* A4 aspect ratio (approx) */
+            min-height: 1000px; 
+            /* Standard US Letter width */
+            width: 100%;
+            max-width: 816px; /* 8.5in * 96px/in */
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 72px; /* 0.75in * 96px/in */
+        }
+
+        /* Ensure preview is responsive on small screens */
+        @media (max-width: 768px) {
+            #resume-preview {
+                padding: 24px;
+                min-height: auto;
+            }
+        }
+
+        /* Custom styles for resume preview sections */
+        #resume-preview h2 {
+            font-size: 1.25rem; /* 20px */
+            font-weight: 600;
+            color: #1a56db; /* Soft blue */
+            border-bottom: 2px solid #e0e7ff; /* Lighter blue */
+            padding-bottom: 4px;
+            margin-top: 20px;
+        }
+        
+        #resume-preview h3 {
+            font-size: 1.125rem; /* 18px */
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        #resume-preview p {
+            font-size: 0.95rem; /* ~15px */
+            color: #374151;
+            line-height: 1.6;
+        }
+
+        /* Simple loading spinner - Now used for ATS */
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border-left-color: #1a56db;
+            animation: spin 1s ease infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- jspdf and html2canvas for PDF Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body class="antialiased text-gray-800">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-2xl font-bold text-blue-600">ResumeBuilder</span>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <!-- Action Buttons -->
+                    <button id="ats-check-btn" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 shadow-sm">ATS Check</button>
+                    <button id="download-pdf-btn" class="bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-red-700 shadow-sm">Download PDF</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content: Form (Left) and Preview (Right) -->
+    <main class="max-w-full mx-auto p-4 lg:p-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
+        
+        <!-- === Left Column: Resume Form === -->
+        <div class="bg-white p-6 rounded-2xl shadow-lg h-fit lg:sticky top-24">
+            <h1 class="text-2xl font-bold mb-6 text-gray-800">Edit Your Resume</h1>
+            <form id="resume-form" class="space-y-6">
+
+                <!-- Personal Info Section -->
+                <details class="group" open>
+                    <summary class="text-xl font-semibold cursor-pointer list-none flex justify-between items-center text-gray-700 group-open:text-blue-600">
+                        Personal Info
+                        <span class="text-blue-600 group-open:rotate-180 transition-transform duration-300">▼</span>
+                    </summary>
+                    <div class="mt-4 space-y-4">
+                        <input type="text" id="name" placeholder="Full Name" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" required>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <input type="email" id="email" placeholder="Email" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" required>
+                            <input type="tel" id="phone" placeholder="Phone Number" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <input type="text" id="linkedin" placeholder="LinkedIn Profile URL" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                            <input type="text" id="portfolio" placeholder="Portfolio/Website URL" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <textarea id="summary" placeholder="Professional Summary..." class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none h-28 resize-none"></textarea>
+                    </div>
+                </details>
+                
+                <hr>
+
+                <!-- Education Section -->
+                <details class="group">
+                    <summary class="text-xl font-semibold cursor-pointer list-none flex justify-between items-center text-gray-700 group-open:text-blue-600">
+                        Education
+                        <span class="text-blue-600 group-open:rotate-180 transition-transform duration-300">▼</span>
+                    </summary>
+                    <div id="education-form-list" class="mt-4 space-y-4">
+                        <!-- Education items will be dynamically inserted here -->
+                    </div>
+                    <button type="button" id="add-education-btn" class="mt-4 text-sm font-medium text-blue-600 hover:text-blue-800">+ Add Education</button>
+                </details>
+
+                <hr>
+                
+                <!-- Experience Section -->
+                <details class="group">
+                    <summary class="text-xl font-semibold cursor-pointer list-none flex justify-between items-center text-gray-700 group-open:text-blue-600">
+                        Work Experience
+                        <span class="text-blue-600 group-open:rotate-180 transition-transform duration-300">▼</span>
+                    </summary>
+                    <div id="experience-form-list" class="mt-4 space-y-4">
+                        <!-- Experience items will be dynamically inserted here -->
+                    </div>
+                    <button type="button" id="add-experience-btn" class="mt-4 text-sm font-medium text-blue-600 hover:text-blue-800">+ Add Experience</button>
+                </details>
+                
+                <hr>
+
+                <!-- Projects Section -->
+                <details class="group">
+                    <summary class="text-xl font-semibold cursor-pointer list-none flex justify-between items-center text-gray-700 group-open:text-blue-600">
+                        Projects
+                        <span class="text-blue-600 group-open:rotate-180 transition-transform duration-300">▼</span>
+                    </summary>
+                    <div id="projects-form-list" class="mt-4 space-y-4">
+                        <!-- Project items will be dynamically inserted here -->
+                    </div>
+                    <button type="button" id="add-project-btn" class="mt-4 text-sm font-medium text-blue-600 hover:text-blue-800">+ Add Project</button>
+                </details>
+
+                <hr>
+                
+                <!-- Certifications Section -->
+                <details class="group">
+                    <summary class="text-xl font-semibold cursor-pointer list-none flex justify-between items-center text-gray-700 group-open:text-blue-600">
+                        Certifications
+                        <span class="text-blue-600 group-open:rotate-180 transition-transform duration-300">▼</span>
+                    </summary>
+                    <div id="certifications-form-list" class="mt-4 space-y-4">
+                        <!-- Certification items will be dynamically inserted here -->
+                    </div>
+                    <button type="button" id="add-certification-btn" class="mt-4 text-sm font-medium text-blue-600 hover:text-blue-800">+ Add Certification</button>
+                </details>
+
+                <hr>
+                
+                <!-- Volunteer Experience Section -->
+                <details class="group">
+                    <summary class="text-xl font-semibold cursor-pointer list-none flex justify-between items-center text-gray-700 group-open:text-blue-600">
+                        Volunteer Experience
+                        <span class="text-blue-600 group-open:rotate-180 transition-transform duration-300">▼</span>
+                    </summary>
+                    <div id="volunteer-form-list" class="mt-4 space-y-4">
+                        <!-- Volunteer items will be dynamically inserted here -->
+                    </div>
+                    <button type="button" id="add-volunteer-btn" class="mt-4 text-sm font-medium text-blue-600 hover:text-blue-800">+ Add Volunteer</button>
+                </details>
+
+                <hr>
+
+                <!-- Skills Section -->
+                <details class="group">
+                    <summary class="text-xl font-semibold cursor-pointer list-none flex justify-between items-center text-gray-700 group-open:text-blue-600">
+                        Skills
+                        <span class="text-blue-600 group-open:rotate-180 transition-transform duration-300">▼</span>
+                    </summary>
+                    <div class="mt-4">
+                        <textarea id="skills" placeholder="List your skills, separated by commas (e.g., JavaScript, React, Node.js, Project Management)" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none h-32 resize-none"></textarea>
+                    </div>
+                </details>
+
+            </form>
+        </div>
+
+        <!-- === Right Column: Resume Preview === -->
+        <div class="bg-gray-100 p-4 lg:p-8 rounded-2xl shadow-inner">
+            <h1 class="text-2xl font-bold mb-6 text-gray-800 text-center">Live Preview</h1>
+            <!-- This is the container that will be captured for PDF -->
+            <div id="resume-preview">
+                <!-- Name and Contact -->
+                <div class="text-center">
+                    <h1 id="preview-name" class="text-4xl font-bold text-gray-900">Your Name</h1>
+                    <div id="preview-contact" class="mt-2 text-sm text-gray-600 space-x-4">
+                        <!-- Contact info will be dynamically inserted here -->
+                    </div>
+                </div>
+
+                <!-- Summary -->
+                <div id="preview-summary-container" class="mt-6 hidden">
+                    <h2>Summary</h2>
+                    <p id="preview-summary" class="mt-2 text-gray-700"></p>
+                </div>
+
+                <!-- Skills -->
+                <div id="preview-skills-container" class="mt-6 hidden">
+                    <h2>Skills</h2>
+                    <div id="preview-skills" class="mt-2 flex flex-wrap gap-2">
+                        <!-- Skill bubbles will be dynamically inserted here -->
+                    </div>
+                </div>
+
+                <!-- Experience -->
+                <div id="preview-experience-container" class="mt-6 hidden">
+                    <h2>Work Experience</h2>
+                    <div id="preview-experience-list" class="mt-2 space-y-4">
+                        <!-- Experience items will be dynamically inserted here -->
+                    </div>
+                </div>
+                
+                <!-- Projects -->
+                <div id="preview-projects-container" class="mt-6 hidden">
+                    <h2>Projects</h2>
+                    <div id="preview-projects-list" class="mt-2 space-y-4">
+                        <!-- Project items will be dynamically inserted here -->
+                    </div>
+                </div>
+                
+                <!-- Certifications -->
+                <div id="preview-certifications-container" class="mt-6 hidden">
+                    <h2>Certifications</h2>
+                    <div id="preview-certifications-list" class="mt-2 space-y-3">
+                        <!-- Certification items will be dynamically inserted here -->
+                    </div>
+                </div>
+                
+                <!-- Volunteer Experience -->
+                <div id="preview-volunteer-container" class="mt-6 hidden">
+                    <h2>Volunteer Experience</h2>
+                    <div id="preview-volunteer-list" class="mt-2 space-y-4">
+                        <!-- Volunteer items will be dynamically inserted here -->
+                    </div>
+                </div>
+
+                <!-- Education -->
+                <div id="preview-education-container" class="mt-6 hidden">
+                    <h2>Education</h2>
+                    <div id="preview-education-list" class="mt-2 space-y-3">
+                        <!-- Education items will be dynamically inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+    
+    <!-- === Modals === -->
+    
+    <!-- ATS Score Checker Modal -->
+    <div id="ats-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-2xl relative max-h-[90vh] flex flex-col">
+            <button class="modal-close-btn absolute top-4 right-4 text-gray-500 hover:text-gray-800 text-2xl">&times;</button>
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">ATS Score Checker</h2>
+            <p class="text-gray-600 mb-4">Paste a job description below to see how well your resume matches. <strong class="text-red-600">Requires job description.</strong></p>
+            
+            <textarea id="job-description" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none h-48 resize-none" placeholder="Paste the job description here..."></textarea>
+            
+            <button id="run-ats-check-btn" class="w-full bg-indigo-600 text-white p-3 rounded-lg font-medium hover:bg-indigo-700 mt-4">Analyze Resume</button>
+            
+            <div id="ats-loading" class="mx-auto my-8 hidden">
+                <div class="spinner"></div>
+                <p class="text-gray-600 mt-2">Analyzing...</p>
+            </div>
+            
+            <div id="ats-result-container" class="mt-6 overflow-y-auto hidden"> <!-- Start hidden -->
+                <h3 class="text-xl font-semibold text-gray-700">Analysis Result:</h3>
+                <div id="ats-result" class="mt-2 p-4 bg-gray-50 rounded-lg prose max-w-none prose-sm">
+                    <!-- AI response will be injected here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Generic Message Modal -->
+    <div id="message-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-sm relative text-center">
+            <h3 id="message-title" class="text-xl font-semibold text-gray-800 mb-4">Message</h3>
+            <p id="message-body" class="text-gray-600 mb-6"></p>
+            <button class="modal-close-btn bg-blue-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-blue-700">OK</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    
+</body>
+</html>
+
